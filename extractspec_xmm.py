@@ -88,12 +88,20 @@ def arguments():
 args = arguments()
 
 from astroquery.mast import Mast
-srcname = args['sourcename'] #Source name
+from astropy.coordinates import get_icrs_coordinates
 
-#fixed_name = srcname.replace("−", "-")
-#csrc = get_icrs_coordinates(srcname)
+#srcname = args['sourcename'] #Source name
+#print(srcname)
+#csrc = Mast.resolve_object(srcname)
 
-csrc = Mast.resolve_object(srcname)
+srcname = args['sourcename']
+fixed_name = srcname.replace("−", "-")
+csrc = get_icrs_coordinates(fixed_name)
+ra_src = csrc.ra.degree
+dec_src = csrc.dec.degree
+print(ra_src,dec_src)
+
+
 ra_src = csrc.ra.degree
 dec_src = csrc.dec.degree
 
@@ -131,6 +139,7 @@ for sourcefile in sorted(glob.glob(loc + dirkey)):
     telapse = hdu[1].header['ONTIME']
     ObsId = hdu[1].header['OBS_ID']
     detnum = sourcefile[-6]
+    print(RA)
                                 
     ctref = sourcefile.split(".fits")[0].split("/")[-1].split("_")[2].\
             split("epn")[1]
