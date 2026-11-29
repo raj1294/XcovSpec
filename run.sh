@@ -1,1 +1,2 @@
+export PYTHONPATH=/Users/raj1294/anaconda3/envs/xcovspec/lib/python3.10/site-packages:${PYTHONPATH}
 python XcovSpec.py -srcname "NGC 1313 X-1" -obsids 0803990201 -refemin 0.3 -refemax 2.0 -mincts 50 -minbcts 50 -dtbinqpo 1 -dtbincov 1 -dtbinbkg 1 -srad 0.0083 -brad 0.0083 -srcdet 1e-16 -rmflares False -texp 25 -split False -statpower False -normpower abs -flgaps True,B -seglc True,0,500 -fmin 1e-6 -fmax 10 -gbin 1.1,0.1 -gscale 1 -rmcmc False,1000 -plc False -plags False -ppsd False -gencov True -egrid array,2.0,10.0 -aflag True -psearch False -bsub True -stdir lag_freq
